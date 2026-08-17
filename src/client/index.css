@@ -1,0 +1,506 @@
+@import 'tailwindcss';
+
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+
+:root {
+  --color-positive: #22c55e;
+  --color-neutral: #f59e0b;
+  --color-negative: #ef4444;
+  --color-accent: #ff4500;
+
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card: rgba(30, 41, 59, 0.7);
+  --bg-input: rgba(15, 23, 42, 0.8);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --border-subtle: rgba(148, 163, 184, 0.12);
+  --border-accent: rgba(255, 69, 0, 0.3);
+
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-full: 9999px;
+}
+
+/* ─── Base ────────────────────────────────────────────────────────── */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── App Layout ──────────────────────────────────────────────────── */
+
+.app {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  min-height: 100%;
+}
+
+/* ─── Header ──────────────────────────────────────────────────────── */
+
+.app-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.app-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.app-title-emoji {
+  margin-right: 6px;
+}
+
+.app-subtitle {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ─── Input Section ───────────────────────────────────────────────── */
+
+.input-section {
+  margin-bottom: 28px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  padding: 4px;
+  transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--border-accent);
+  box-shadow: 0 0 0 3px rgba(255, 69, 0, 0.08);
+}
+
+.input-prefix {
+  padding: 0 4px 0 12px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+.subreddit-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  padding: 10px 8px;
+  min-width: 0;
+}
+
+.subreddit-input::placeholder {
+  color: var(--text-muted);
+}
+
+.check-btn {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+
+.check-btn:hover:not(:disabled) {
+  background: #e03d00;
+  transform: translateY(-1px);
+}
+
+.check-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.check-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.btn-loading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.input-error {
+  color: var(--color-negative);
+  font-size: 0.8rem;
+  margin-top: 8px;
+  padding-left: 12px;
+}
+
+/* ─── Spinner ─────────────────────────────────────────────────────── */
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Loading State ───────────────────────────────────────────────── */
+
+.loading-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border-subtle);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 16px;
+}
+
+.loading-text {
+  font-size: 1rem;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.loading-subtext {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ─── Error State ─────────────────────────────────────────────────── */
+
+.error-state {
+  text-align: center;
+  padding: 48px 20px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-subtle);
+}
+
+.error-emoji {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.error-text {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  max-width: 380px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ─── Idle State ──────────────────────────────────────────────────── */
+
+.idle-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.idle-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ─── Results ─────────────────────────────────────────────────────── */
+
+.results-header {
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.results-subreddit {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* ─── Vibe Hero (Focal Point) ─────────────────────────────────────── */
+
+.vibe-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  margin-bottom: 16px;
+}
+
+.vibe-hero-chart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.vibe-hero-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vibe-emoji {
+  font-size: 3rem;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.donut-chart {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.donut-segment {
+  transition: stroke-dasharray 0.6s ease-out, stroke-dashoffset 0.6s ease-out;
+}
+
+.vibe-hero-info {
+  text-align: center;
+}
+
+.vibe-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+  animation: fadeIn 0.4s ease-out 0.1s both;
+}
+
+.vibe-subtext {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  animation: fadeIn 0.4s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Sentiment Breakdown ─────────────────────────────────────────── */
+
+.breakdown-row {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  animation: fadeIn 0.4s ease-out 0.15s both;
+}
+
+.breakdown-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breakdown-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.breakdown-dot--positive {
+  background: var(--color-positive);
+}
+
+.breakdown-dot--neutral {
+  background: var(--color-neutral);
+}
+
+.breakdown-dot--negative {
+  background: var(--color-negative);
+}
+
+.breakdown-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.breakdown-count {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* ─── Post List ───────────────────────────────────────────────────── */
+
+.post-list-section {
+  animation: fadeIn 0.4s ease-out 0.25s both;
+}
+
+.post-list-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.post-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s;
+}
+
+.post-row:hover {
+  border-color: rgba(148, 163, 184, 0.2);
+}
+
+.post-title {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+
+.post-title:hover {
+  color: var(--color-accent);
+}
+
+.post-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sentiment-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: capitalize;
+}
+
+.sentiment-badge--positive {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--color-positive);
+}
+
+.sentiment-badge--neutral {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-neutral);
+}
+
+.sentiment-badge--negative {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-negative);
+}
+
+.post-score,
+.post-comments {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ─── Splash Screen ───────────────────────────────────────────────── */
+
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100%;
+  gap: 16px;
+  background: var(--bg-primary);
+}
+
+.splash-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.splash-btn {
+  background: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 10px 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.splash-btn:hover {
+  background: #e03d00;
+  transform: translateY(-1px);
+}
+
+.splash-btn:active {
+  transform: translateY(0);
+}
